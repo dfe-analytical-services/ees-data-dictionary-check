@@ -21,11 +21,14 @@ print(dataset_ids)
 metadata = []
 for i in range(len(dataset_ids)):
     temp_metadata = eesyapi.get_meta(dataset_ids[i][2])
-    print(" ")
-    print(" ")
+    print(i+1)
+    """print(" ")
     print("Metadata for dataset ID: ",dataset_ids[i][2])
-    print(temp_metadata['indicators'])
+    print(temp_metadata['indicators'])"""
     metadata.append(temp_metadata)
 
 df = pd.DataFrame(metadata)
-print(df)
+print("Pandas Dataframe:")
+for i in range(len(df)):
+    print(df.iloc[i])
+    print("#" * 50)
