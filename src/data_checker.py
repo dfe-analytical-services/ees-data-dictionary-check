@@ -17,6 +17,7 @@ for i in range(len(publications)):
 print("Publication IDs retrieved")
 
 id_for_meta = []
+indicators = pd.DataFrame(columns=['col_id', 'col_name', 'label'])
 metadata = []
 
 ## Get the metadata for each publication using the id
@@ -27,7 +28,12 @@ for i in range(len(publication_id)):
     #extract metadata
     meta = eesyapi.get_meta(publication[0]['id'])
     
+# This bit creates a list of lists of the indicators
     metadata.append(meta['indicators'])
+    # This alternative creates a single data frame of 3 cols x 401 rows instead:
+    indicators = pd.concat([indicators, pd.DataFrame(meta['indicators'])], ignore_index=True)
+
+print(indicators)
 
 for i in range(len(metadata)):
     print(metadata[i])
